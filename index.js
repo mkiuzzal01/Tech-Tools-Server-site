@@ -50,3 +50,16 @@ async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
     // await client.connect();
+
+    const allUsersCollection = client.db("Tech-Tools").collection("All_Users");
+    const productsCollection = client
+      .db("Tech-Tools")
+      .collection("All_Products");
+    const reviewCollection = client.db("Tech-Tools").collection("Reviews");
+    const reportedCollection = client.db("Tech-Tools").collection("Reports");
+    //token Generate
+
+  } finally {
+  }
+}
+run().catch(console.dir);
