@@ -58,6 +58,14 @@ async function run() {
     const reviewCollection = client.db("Tech-Tools").collection("Reviews");
     const reportedCollection = client.db("Tech-Tools").collection("Reports");
     //token Generate
+    app.post("/jwt", async (req, res) => {
+      const user = req.body;
+      const token = jwt.sign(user, process.env.ACCESS_TOKEN, {
+        expiresIn: "1h",
+      });
+      res.send({ token });
+    });
+
 
   } finally {
   }
