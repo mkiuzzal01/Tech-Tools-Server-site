@@ -66,6 +66,13 @@ async function run() {
       res.send({ token });
     });
 
+    //=============user related api==================
+
+    app.get("/users", async (req, res) => {
+      const result = await allUsersCollection.find().toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
