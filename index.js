@@ -73,6 +73,14 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/user/:email", async (req, res) => {
+      const email = req.params.email;
+      const query = { email };
+      const result = await allUsersCollection.findOne(query);
+      res.send(result);
+    });
+
+    //save to database all visited users
 
   } finally {
   }
