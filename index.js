@@ -81,6 +81,17 @@ async function run() {
     });
 
     //save to database all visited users
+    app.post("/users", async (req, res) => {
+      const info = req.body;
+      const query = { email: info.email };
+      const existingUser = await allUsersCollection.findOne(query);
+      if (existingUser) {
+        return res.send({ message: "User Already Exits", insertedId: null });
+      }
+      const result = await allUsersCollection.insertOne(info);
+      res.send(result);
+    });
+
 
   } finally {
   }
