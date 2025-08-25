@@ -92,6 +92,20 @@ async function run() {
       res.send(result);
     });
 
+    app.patch("/user-subscription/:id", async (req, res) => {
+      const id = req.params.id;
+      const info = req.body;
+      const query = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const subscription = { $set: { ...info } };
+      const result = await allUsersCollection.updateOne(
+        query,
+        subscription,
+        options
+      );
+      res.send(result);
+    });
+
 
   } finally {
   }
