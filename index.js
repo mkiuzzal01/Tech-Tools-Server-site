@@ -106,6 +106,29 @@ async function run() {
       res.send(result);
     });
 
+    //Get Related API
+    app.get("/Review-Queue", async (req, res) => {
+      const result = await productsCollection
+        .aggregate([
+          {
+            $addFields: {
+              sortOrder: {
+                $cond: {
+                  if: { $eq: ["$status", "pending"] },
+                  then: 1,
+                  else: 2,
+                },
+              },
+            },
+          },
+          { $sort: { sortOrder: 1 } },
+          { $project: { sortOrder: 0 } }, // Remove the sortOrder field from the result
+        ])
+        .toArray();
+
+      res.send(result);
+    });
+
 
   } finally {
   }
