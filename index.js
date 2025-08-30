@@ -129,6 +129,15 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/Featured-Products", async (req, res) => {
+      const result = await productsCollection
+        .find()
+        .sort({ dateTime: -1 })
+        .limit(4)
+        .toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
