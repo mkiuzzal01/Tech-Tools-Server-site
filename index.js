@@ -147,6 +147,17 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/products-count", async (req, res) => {
+      const search = req.query.search;
+      let query = {};
+      if (search) {
+        query = { expertise: { $regex: search, $options: "i" } };
+      }
+      const numbers = await productsCollection.countDocuments(query);
+      res.send({ numbers });
+    });
+
+    //search product by using product tags
 
   } finally {
   }
