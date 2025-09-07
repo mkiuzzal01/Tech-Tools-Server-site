@@ -138,6 +138,15 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/Trending-Products", async (req, res) => {
+      const result = await productsCollection
+        .find()
+        .sort({ vote: -1 })
+        .limit(6)
+        .toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
