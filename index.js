@@ -158,6 +158,23 @@ async function run() {
     });
 
     //search product by using product tags
+    app.get("/products-search", async (req, res) => {
+      const size = parseInt(req.query.size);
+      const page = parseInt(req.query.page) - 1;
+      const search = req.query.search;
+      let query = {};
+      if (search) {
+        query = { productTags: { $regex: search, $options: "i" } };
+      }
+      const totalDocuments = await productsCollection.countDocuments(query);
+      const products = await productsCollection
+        .find(query)
+        .skip(page * size)
+        .limit(size)
+        .toArray();
+      res.send({ data: products, totalDocuments });
+    });
+
 
   } finally {
   }
