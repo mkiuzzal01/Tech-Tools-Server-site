@@ -182,6 +182,13 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/products/:email", verifyToken, async (req, res) => {
+      const email = req.params.email;
+      const query = { ownerEmail: email };
+      const result = await productsCollection.find(query).toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
