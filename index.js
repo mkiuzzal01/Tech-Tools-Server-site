@@ -189,6 +189,13 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/product-review/:email", async (req, res) => {
+      const email = req.params.email;
+      const query = { reviewerEmail: email };
+      const result = await reviewCollection.find(query).toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
