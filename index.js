@@ -196,6 +196,13 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/product-report/:email", async (req, res) => {
+      const email = req.params.email;
+      const query = { reporterEmail: email };
+      const result = await reportedCollection.find(query).toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
