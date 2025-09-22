@@ -203,6 +203,13 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/existing-voter/:email", verifyToken, async (req, res) => {
+      const email = req.params.email;
+      const query = { voter: email };
+      const result = await productsCollection.find(query).toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
