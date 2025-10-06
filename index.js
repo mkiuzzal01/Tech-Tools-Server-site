@@ -210,6 +210,13 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/review-products/:id", async (req, res) => {
+      const id = req.params.id;   
+      const query = { "product._id": id };
+      const result = await reviewCollection.find(query).toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
