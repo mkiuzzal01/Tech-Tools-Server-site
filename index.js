@@ -217,6 +217,11 @@ async function run() {
       res.send(result);
     });
 
+    app.get("/reported-products", async (req, res) => {
+      const result = await reportedCollection.find().toArray();
+      res.send(result);
+    });
+
 
   } finally {
   }
