@@ -222,6 +222,16 @@ async function run() {
       res.send(result);
     });
 
+    //=============== Post Related Api =======================
+
+    //save to product from users
+    app.post("/products", verifyToken, async (req, res) => {
+      const productInfo = req.body;
+      const result = await productsCollection.insertOne(productInfo);
+      res.send(result);
+    });
+
+    //Post All Review Products
 
   } finally {
   }
