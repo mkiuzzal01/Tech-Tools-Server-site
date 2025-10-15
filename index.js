@@ -232,6 +232,27 @@ async function run() {
     });
 
     //Post All Review Products
+    app.post("/product-review", async (req, res) => {
+      const review = req.body;
+      const query = { "product._id": review.product._id };
+      try {
+        if (review.product.ownerEmail === review.reviewerEmail) {
+          return res
+            .status(400)
+            .send("Product owner cannot review their own product");
+        }
+        const existingReviewer = await reviewCollection.findOne({
+          ...query,
+          "reviewer.email": review.reviewerEmail,
+        });
+
+        if (existingReviewer) {
+          return res
+            .status(400)
+            .send("Reviewer has already reviewed this product");
+        }
+
+        const existingProductReview = await reviewCollection.findOne(query);
 
   } finally {
   }
