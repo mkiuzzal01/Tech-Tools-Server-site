@@ -253,6 +253,23 @@ async function run() {
         }
 
         const existingProductReview = await reviewCollection.findOne(query);
+        // console.log(existingProductReview);
+        if (existingProductReview) {
+          const update = {
+            $addToSet: {
+              reviewer: {
+                reviewerName: review.reviewerName,
+                email: review.reviewerEmail,
+                reviewerImage: review.reviewerImage,
+                reviewDescription: review.reviewDescription,
+                productRating: review.productRating,
+              },
+            },
+          };
+
+          await reviewCollection.updateOne(query, update);
+          return res.send("Review updated with new reviewer");
+        } else {
 
   } finally {
   }
