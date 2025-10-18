@@ -270,6 +270,29 @@ async function run() {
           await reviewCollection.updateOne(query, update);
           return res.send("Review updated with new reviewer");
         } else {
+          const newReview = {
+            product: review.product,
+            reviewer: [
+              {
+                reviewerName: review.reviewerName,
+                email: review.reviewerEmail,
+                reviewerImage: review.reviewerImage,
+                reviewDescription: review.reviewDescription,
+                productRating: review.productRating,
+              },
+            ],
+          };
+
+          const result = await reviewCollection.insertOne(newReview);
+          return res.send(result);
+        }
+      } catch (error) {
+        // console.error("Error reviewing product:", error);
+        res.status(500).send("Internal Server Error");
+      }
+    });
+
+    //Post All Reported Product
 
   } finally {
   }
