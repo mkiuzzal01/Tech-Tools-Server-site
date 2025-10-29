@@ -293,6 +293,29 @@ async function run() {
     });
 
     //Post All Reported Product
+    app.post("/reported-products", verifyToken, async (req, res) => {
+      const info = req.body;
+
+      const query = { "product._id": info.product._id };
+
+      try {
+        if (info.product.ownerEmail === info.reporterEmail) {
+          return res
+            .status(400)
+            .send("Product owner cannot review their own product");
+        }
+
+        const existingReporter = await reportedCollection.findOne({
+          ...query,
+          "reporters.email": info.reporterEmail,
+        });
+        if (existingReporter) {
+          return res
+            .status(400)
+            .send("Reporter has already reported this product");
+        }
+
+        const existingReport = await reportedCollection.findOne(query);
 
   } finally {
   }
