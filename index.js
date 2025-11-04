@@ -316,6 +316,19 @@ async function run() {
         }
 
         const existingReport = await reportedCollection.findOne(query);
+        if (existingReport) {
+          const update = {
+            $addToSet: {
+              reporters: {
+                email: info.reporterEmail,
+                comment: info.comment,
+              },
+            },
+          };
+
+          const result = await reportedCollection.updateOne(query, update);
+          return res.send(result);
+        } else {
 
   } finally {
   }
