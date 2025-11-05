@@ -329,6 +329,26 @@ async function run() {
           const result = await reportedCollection.updateOne(query, update);
           return res.send(result);
         } else {
+          const newReport = {
+            product: info.product,
+            reporters: [
+              {
+                email: info.reporterEmail,
+                comment: info.comment,
+              },
+            ],
+          };
+
+          const result = await reportedCollection.insertOne(newReport);
+          return res.send(result);
+        }
+      } catch (error) {
+        // console.error("Error reporting product:", error);
+        res.status(500).send("Internal server error");
+      }
+    });
+
+    //Update Related API
 
   } finally {
   }
