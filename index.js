@@ -349,6 +349,21 @@ async function run() {
     });
 
     //Update Related API
+    app.patch("/update-product/:id", verifyToken, async (req, res) => {
+      const id = req.params.id;
+      const info = req.body;
+      const query = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const update = {
+        $set: {
+          ...info,
+        },
+      };
+      const result = await productsCollection.updateOne(query, update, options);
+      res.send(result);
+    });
+
+    //upto vote related api
 
   } finally {
   }
