@@ -379,6 +379,20 @@ async function run() {
           return res.status(400).send("You have already voted on this product");
         }
 
+        const update = {
+          $inc: { vote: 1 },
+          $addToSet: { voter: info.voter },
+        };
+
+        const result = await productsCollection.updateOne(query, update);
+        res.send(result);
+      } catch (error) {
+        // console.error("Error updating vote:", error);
+        res.status(500).send("An error occurred while updating the vote");
+      }
+    });
+
+    //Delete Related API
 
   } finally {
   }
