@@ -364,6 +364,21 @@ async function run() {
     });
 
     //upto vote related api
+    app.patch("/upVote/:id", verifyToken, async (req, res) => {
+      const id = req.params.id;
+      const info = req.body;
+      // console.log(id, info);
+      const query = { _id: new ObjectId(id) };
+      try {
+        const find = await productsCollection.findOne(query);
+        if (find.ownerEmail === info.voter) {
+          return res.status(400).send("You cannot vote on your own product");
+        }
+
+        if (find.voter) {
+          return res.status(400).send("You have already voted on this product");
+        }
+
 
   } finally {
   }
