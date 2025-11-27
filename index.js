@@ -400,6 +400,15 @@ async function run() {
       res.send(result);
     });
 
+    app.delete("/reported-product-delete/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const filter = { "product._id": id };
+      const result = await productsCollection.deleteOne(query);
+      const remove = await reportedCollection.deleteOne(filter);
+      res.send("productsList:", result, "reportedList:", remove);
+    });
+
 
   } finally {
   }
