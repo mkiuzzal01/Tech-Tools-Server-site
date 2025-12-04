@@ -409,6 +409,19 @@ async function run() {
       res.send("productsList:", result, "reportedList:", remove);
     });
 
+    //========================Admin Statistics ====================
+    app.get("/Admin-Statistics", async (req, res) => {
+      const users = await allUsersCollection.estimatedDocumentCount();
+      const products = await productsCollection.estimatedDocumentCount();
+      const reviews = await reportedCollection.estimatedDocumentCount();
+
+      res.send(
+        [{ name: "users", value: users },
+        { name: "products", value: products },
+        { name: "reviews", value: reviews }]
+      );
+    });
+
 
   } finally {
   }
