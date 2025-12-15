@@ -422,6 +422,22 @@ async function run() {
       );
     });
 
+    //==========================Payment================================
+
+    app.post("/payment-intent", async (req, res) => {
+      const { cost } = req.body;
+      // return console.log(cost);
+      const amount = parseInt(cost * 100);
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: amount,
+        currency: "usd",
+        payment_method_types: ["card"],
+      });
+      res.send({
+        clientSecret: paymentIntent.client_secret,
+      });
+    });
+
 
   } finally {
   }
