@@ -14,3 +14,12 @@ It primarily focuses on startups and innovative tech products, allowing creators
    
 4. Role-Based Dashboard: Users, moderators, and admins have specific dashboard functionalities.
 
+5. Moderator Oversight: Moderators manage new, reported products, and reviews.
+
+6. Admin Controls: Admins manage user roles and monitor site statistics.
+
+7. Account Verification: Users can verify their accounts via payment.
+
+
+## Uses Technology:
+=> Front-end: HTML, CSS, Tailwind, JavaScript, React js
