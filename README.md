@@ -23,3 +23,11 @@ It primarily focuses on startups and innovative tech products, allowing creators
 
 ## Uses Technology:
 => Front-end: HTML, CSS, Tailwind, JavaScript, React js
+
+=> Backend: Node js, Express js
+
+=> Database: MongoDB
+
+=>Authentication: Firebase, jwt
+
+## Follow the instructions if running this project on a local machine:
