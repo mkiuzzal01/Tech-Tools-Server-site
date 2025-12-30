@@ -31,3 +31,8 @@ It primarily focuses on startups and innovative tech products, allowing creators
 =>Authentication: Firebase, jwt
 
 ## Follow the instructions if running this project on a local machine:
+=> npm install
+
+=> Set up Environment Variables
+
+=> nodemon index.js
